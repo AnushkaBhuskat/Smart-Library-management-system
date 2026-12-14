@@ -106,23 +106,31 @@ def forgot_request(payload: ForgotRequestSchema, db: Session = Depends(get_db)):
     otp_code = _generate_otp()
     expires_at = datetime.utcnow() + timedelta(minutes=RESET_TTL_MINUTES)
 
-    PENDING_RESETS[user.email] = {
+    email_key = user.email.strip().lower()
+    PENDING_RESETS[email_key] = {
         "otp_code": otp_code,
         "expires_at": expires_at,
         "reset_token": None,
     }
 
+    from ..utils.email_handler import get_last_email_error
     try:
-        send_otp_email(user.email, otp_code)
+        sent = send_otp_email(user.email, otp_code)
     except Exception as e:
         raise HTTPException(
             status_code=500,
             detail=f"Failed to send password reset OTP email: {str(e)}"
         )
 
+    if not sent:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=get_last_email_error() or "Failed to send password reset OTP email. Please check email server configuration."
+        )
+
     return {
         "message": f"OTP verification code sent to your registered email ({user.email}).",
-        "email": user.email
+        "email": email_key
     }
 
 

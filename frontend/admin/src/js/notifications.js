@@ -415,7 +415,7 @@ async function sendDemoAiEmail(event) {
       })
     });
     const data = await res.json();
-    if (res.ok && data.sent) {
+    if (res.ok && (data.sent || data.success)) {
       showToast(`AI Email sent successfully to ${toEmail}! Check your inbox.`, "success");
     } else {
       showToast(data.message || data.detail || "Email could not be delivered.", "danger");

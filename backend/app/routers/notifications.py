@@ -323,11 +323,14 @@ def test_ai_email(payload: TestAiEmailSchema):
             due_date_str=datetime.now().strftime("%d %b %Y")
         )
 
+    from ..utils.email_handler import get_last_email_error
+    err_detail = None if sent else get_last_email_error()
     return {
         "success": sent,
+        "sent": sent,
         "recipient": payload.recipient_email,
         "type": payload.email_type,
-        "message": "AI email dispatched successfully!" if sent else "Failed to send email via SMTP (check logs)."
+        "message": "AI email dispatched successfully!" if sent else (err_detail or "Failed to send email (check backend logs).")
     }
 
 
