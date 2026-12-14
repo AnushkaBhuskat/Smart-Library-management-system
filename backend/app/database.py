@@ -15,11 +15,28 @@ DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
 # Supabase/Heroku-style URLs sometimes start with "postgres://" which
 # SQLAlchemy's psycopg2 dialect no longer accepts — normalize it.
-if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+# Normalize PostgreSQL URLs to use psycopg2
+if DATABASE_URL.startswith("postgresql+psycopg://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql+psycopg://",
+        "postgresql+psycopg2://",
+        1
+    )
+elif DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://",
+        "postgresql+psycopg2://",
+        1
+    )
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+psycopg2://",
+        1
+    )
 
 _is_placeholder = "[YOUR-PASSWORD]" in DATABASE_URL
-_is_usable_postgres = DATABASE_URL.startswith("postgresql://") and not _is_placeholder
+_is_usable_postgres = DATABASE_URL.startswith("postgresql+psycopg2://") and not _is_placeholder
 _is_sqlite = DATABASE_URL.startswith("sqlite://")
 
 if not _is_usable_postgres and not _is_sqlite:
