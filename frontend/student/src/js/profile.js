@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function loadStudentProfile() {
-  const apiBase = typeof getApiBase === 'function' ? getApiBase() : (window.location.port === '8000' ? '' : 'http://127.0.0.1:8000');
+  const apiBase = typeof getApiBase === 'function' ? getApiBase() : (window.location.port === '8000' ? '' : 'https://smart-library-management-system-fhrm.onrender.com');
   const token = localStorage.getItem('access_token');
 
   let profileData = null;

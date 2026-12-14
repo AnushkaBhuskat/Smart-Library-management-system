@@ -1,7 +1,7 @@
 /* =====================================================================
    CONFIG — point these at your real backend endpoints.
    ===================================================================== */
-const API_BASE = "/api"; // e.g. "https://your-domain.com/api"
+const API_BASE = "/api"; // e.g. "https://smart-library-management-system-fhrm.onrender.com/api"
 
 const ENDPOINTS = {
   status: `${API_BASE}/attendance/status`, // GET  -> status object (see shape below)

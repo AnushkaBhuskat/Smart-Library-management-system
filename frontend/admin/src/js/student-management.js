@@ -39,7 +39,7 @@ function initStudentManagement() {
   const recordCountText = document.getElementById('record-count-text');
   const paginationControls = document.getElementById('pagination-controls');
 
-  const apiBase = window.location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+  const apiBase = window.location.port === '8000' ? '' : 'https://smart-library-management-system-fhrm.onrender.com';
 
   // Fetch initial student list from Backend
   async function fetchStudents() {

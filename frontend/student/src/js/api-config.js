@@ -7,11 +7,9 @@
   'use strict';
 
   // Determine backend base URL dynamically:
-  function getApiBase() {
-    if (global.API_BASE_URL) return global.API_BASE_URL;
-    if (global.location.port === '8000') return '';
-    return 'http://127.0.0.1:8000';
-  }
+ function getApiBase() {
+  return 'https://smart-library-management-system-fhrm.onrender.com';
+}
 
   // Helper to get auth headers for the currently logged-in student
   function getAuthHeaders(extraHeaders = {}) {

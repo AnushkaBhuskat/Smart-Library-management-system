@@ -43,7 +43,7 @@ function initAddStudentForm() {
   const cancelBtn = document.getElementById('cancel-btn');
   const saveBtn = document.getElementById('save-btn');
 
-  const apiBase = window.location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+  const apiBase = window.location.port === '8000' ? '' : 'https://smart-library-management-system-fhrm.onrender.com';
 
   // Cancel action returns to management table
   cancelBtn.addEventListener('click', () => {

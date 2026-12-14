@@ -2,7 +2,7 @@
    SMART LIBRARY MANAGEMENT SYSTEM - STUDENT REPORTS MODULE
    ========================================================================== */
 
-const API_STUDENT_REPORTS_URL = "http://127.0.0.1:8000/api/student/reports";
+const API_STUDENT_REPORTS_URL = "https://smart-library-management-system-fhrm.onrender.com/api/student/reports";
 
 let currentStudentTab = "overview";
 let studentChart = null;

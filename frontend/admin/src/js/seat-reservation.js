@@ -179,7 +179,7 @@ function initSeatReservationDashboard() {
   function getApiBase() {
     if (window.API_BASE_URL) return window.API_BASE_URL;
     if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:") {
-      return "http://127.0.0.1:8000/api";
+      return "https://smart-library-management-system-fhrm.onrender.com/api";
     }
     return "/api";
   }

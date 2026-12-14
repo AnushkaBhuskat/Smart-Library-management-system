@@ -49,7 +49,7 @@ function initStudentSearchAndDetails() {
   const statusStateBox = document.getElementById('status-state-box');
   const statusMessage = document.getElementById('status-message');
 
-  const apiBase = window.location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+  const apiBase = window.location.port === '8000' ? '' : 'https://smart-library-management-system-fhrm.onrender.com';
 
   let currentLoadedStudentId = null;
 

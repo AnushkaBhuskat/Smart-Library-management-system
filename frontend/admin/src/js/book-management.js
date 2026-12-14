@@ -192,7 +192,7 @@ const TABLE_BOOKS_PER_PAGE = 20;
 ];
 */
 
-const apiBase = window.location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+const apiBase = window.location.port === '8000' ? '' : 'https://smart-library-management-system-fhrm.onrender.com';
 let selectedDeleteBookId = null;
 let currentActiveView = "view-list";
 let bookCategories = [];

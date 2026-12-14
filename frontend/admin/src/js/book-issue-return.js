@@ -7,7 +7,7 @@ const TODAY = new Date(); // Current date
 const FINE_PER_DAY = 25;
 const DURATIONS = [14, 21, 28];
 
-const apiBase = window.location.port === '8000' ? '' : 'http://127.0.0.1:8000';
+const apiBase = window.location.port === '8000' ? '' : 'https://smart-library-management-system-fhrm.onrender.com';
 
 const addDays = (d, n) => {
   const x = new Date(d);

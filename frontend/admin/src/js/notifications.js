@@ -8,7 +8,7 @@ let activeFilterPill = "All";
 function getApiBase() {
   if (window.API_BASE_URL) return window.API_BASE_URL;
   if (window.location.port === '8000') return '';
-  return 'http://127.0.0.1:8000';
+  return 'https://smart-library-management-system-fhrm.onrender.com';
 }
 
 document.addEventListener("DOMContentLoaded", () => {

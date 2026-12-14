@@ -33,8 +33,8 @@ function getApiBaseCandidates() {
   }
   if (window.API_BASE_URL) candidates.push(window.API_BASE_URL);
   if (window.location.port === '8000') candidates.push('');
-  candidates.push('http://127.0.0.1:8000');
-  candidates.push('http://localhost:8000');
+  candidates.push('https://smart-library-management-system-fhrm.onrender.com');
+  candidates.push('https://smart-library-management-system-fhrm.onrender.com');
   candidates.push(window.location.origin);
   return [...new Set(candidates.filter(Boolean))];
 }
@@ -78,7 +78,7 @@ async function fetchAdminBooksFromDatabase(query = '', category = '', author = '
       mainContainer.innerHTML = `
         <div style="text-align: center; padding: 40px; color: #EF4444;">
           <i class="fa-solid fa-triangle-exclamation" style="font-size: 28px; margin-bottom: 10px; display: block;"></i>
-          Unable to connect to library database server at http://127.0.0.1:8000.
+          Unable to connect to library database server at https://smart-library-management-system-fhrm.onrender.com.
           <br><br>
           <button onclick="fetchAdminBooksFromDatabase()" style="padding: 8px 20px; background: #3D539F; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
             <i class="fa-solid fa-rotate-right"></i> Retry Connection

@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeEmail = '';
   let verifiedResetToken = '';
 
-  const apiBase = typeof getApiBase === 'function' ? getApiBase() : 'http://127.0.0.1:8000';
+  const apiBase = typeof getApiBase === 'function' ? getApiBase() : 'https://smart-library-management-system-fhrm.onrender.com';
 
   function showMessage(msg, isError = true) {
     if (!feedbackMsg) return;

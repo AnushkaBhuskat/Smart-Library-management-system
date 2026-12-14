@@ -29,8 +29,8 @@ function getApiBaseCandidates() {
   if (window.location.port === '8000') {
     candidates.push('');
   }
-  candidates.push('http://127.0.0.1:8000');
-  candidates.push('http://localhost:8000');
+  candidates.push('https://smart-library-management-system-fhrm.onrender.com');
+  candidates.push('https://smart-library-management-system-fhrm.onrender.com');
   candidates.push(window.location.origin);
   
   return [...new Set(candidates.filter(Boolean))];

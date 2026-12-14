@@ -285,7 +285,7 @@ function populateUI(data) {
 }
 
 async function askSeatAgent(message) {
-  const response = await fetch("http://localhost:8000/api/agent/seat", {
+  const response = await fetch("https://smart-library-management-system-fhrm.onrender.com/api/agent/seat", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"

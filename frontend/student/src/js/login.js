@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnLogin.disabled = true;
     btnLogin.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
 
-    const apiBase = typeof getApiBase === 'function' ? getApiBase() : 'http://127.0.0.1:8000';
+    const apiBase = typeof getApiBase === 'function' ? getApiBase() : 'https://smart-library-management-system-fhrm.onrender.com';
 
     try {
       const res = await fetch(`${apiBase}/api/auth/login`, {

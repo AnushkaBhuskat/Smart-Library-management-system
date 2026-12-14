@@ -2,7 +2,7 @@
    SMART LIBRARY MANAGEMENT SYSTEM - ADMIN REPORTS MODULE (DYNAMIC)
    ========================================================================== */
 
-const API_BASE_URL = "http://127.0.0.1:8000/api/reports";
+const API_BASE_URL = "https://smart-library-management-system-fhrm.onrender.com/api/reports";
 
 let currentTab = "overview";
 let primaryChart = null;
