@@ -45,8 +45,9 @@ function initSeatReservationDashboard() {
   const firstSlot = document.getElementById('first-slot-select');
   const refreshBtn = document.getElementById('btn-refresh-data');
 
-  // Set default initial date to today without restricting min, allowing past dates
-  const todayIso = new Date().toISOString().split('T')[0];
+  // Set default initial date to today (local date) without restricting min, allowing past dates
+  const nowLocal = new Date();
+  const todayIso = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, '0')}-${String(nowLocal.getDate()).padStart(2, '0')}`;
   groundDate.value = todayIso;
   firstDate.value = todayIso;
   // Intentionally NO min constraint so admins can inspect past dates and times freely!
@@ -177,11 +178,14 @@ function initSeatReservationDashboard() {
   }
 
   function getApiBase() {
-    if (window.API_BASE_URL) return window.API_BASE_URL;
-    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:") {
-      return "https://smart-library-management-system-fhrm.onrender.com/api";
+    if (window.API_BASE_URL) {
+      const base = window.API_BASE_URL.replace(/\/+$/, '');
+      return base.endsWith('/api') ? base : `${base}/api`;
     }
-    return "/api";
+    if (window.location.port === '8000') {
+      return '/api';
+    }
+    return 'https://smart-library-management-system-fhrm.onrender.com/api';
   }
   const API_BASE = getApiBase();
 
@@ -322,17 +326,17 @@ function initSeatReservationDashboard() {
     }
   }
 
-  // Ground Floor 9 Departments Structure (matching student side UI)
+  // Ground Floor 9 Departments Structure (matching student side UI - 8 rows x 2 cols = 16 seats/dept, 144 total)
   const GROUND_FLOOR_DEPTS = [
-    { num: 9, code: 'REL', title: 'Religious Section', icon: 'fa-solid fa-place-of-worship', rows: 7 },
-    { num: 8, code: 'COMP2', title: 'Computer/IT Engineering', icon: 'fa-solid fa-laptop', rows: 7 },
-    { num: 7, code: 'COMP1', title: 'Computer/IT Engineering', icon: 'fa-solid fa-laptop', rows: 7 },
-    { num: 6, code: 'SCI', title: 'Pure Science', icon: 'fa-solid fa-atom', rows: 7 },
-    { num: 5, code: 'ELEC', title: 'Electrical Engineering', icon: 'fa-solid fa-bolt', rows: 7 },
-    { num: 4, code: 'ENTC2', title: 'Electronics and Telecommunications Engineering', icon: 'fa-solid fa-microchip', rows: 7 },
-    { num: 3, code: 'ENTC1', title: 'Electronics and Telecommunications Engineering', icon: 'fa-solid fa-tower-broadcast', rows: 7 },
-    { num: 2, code: 'MECH', title: 'Mechanical Engineering', icon: 'fa-solid fa-gear', rows: 7 },
-    { num: 1, code: 'MBA', title: 'Master of Business Administration', icon: 'fa-solid fa-graduation-cap', rows: 7 }
+    { num: 9, code: 'REL', title: 'Religious Section', icon: 'fa-solid fa-place-of-worship', rows: 8 },
+    { num: 8, code: 'COMP2', title: 'Computer/IT Engineering', icon: 'fa-solid fa-laptop', rows: 8 },
+    { num: 7, code: 'COMP1', title: 'Computer/IT Engineering', icon: 'fa-solid fa-laptop', rows: 8 },
+    { num: 6, code: 'SCI', title: 'Pure Science', icon: 'fa-solid fa-atom', rows: 8 },
+    { num: 5, code: 'ELEC', title: 'Electrical Engineering', icon: 'fa-solid fa-bolt', rows: 8 },
+    { num: 4, code: 'ENTC2', title: 'Electronics and Telecommunications Engineering', icon: 'fa-solid fa-microchip', rows: 8 },
+    { num: 3, code: 'ENTC1', title: 'Electronics and Telecommunications Engineering', icon: 'fa-solid fa-tower-broadcast', rows: 8 },
+    { num: 2, code: 'MECH', title: 'Mechanical Engineering', icon: 'fa-solid fa-gear', rows: 8 },
+    { num: 1, code: 'MBA', title: 'Master of Business Administration', icon: 'fa-solid fa-graduation-cap', rows: 8 }
   ];
 
   // First Floor 8 Departments Structure (matching student side UI)

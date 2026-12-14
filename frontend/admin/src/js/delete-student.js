@@ -37,6 +37,12 @@ async function loadAdminSidebar() {
   }
 }
 
+function getApiBase() {
+  if (window.API_BASE_URL) return window.API_BASE_URL.replace(/\/+$/, '');
+  if (window.location.port === '8000') return '';
+  return 'https://smart-library-management-system-fhrm.onrender.com';
+}
+
 // Delete Student Controller
 function initDeleteStudentPage() {
   const cancelBtn = document.getElementById('btn-cancel-delete');
@@ -70,7 +76,7 @@ function initDeleteStudentPage() {
     }
 
     try {
-      const res = await fetch(`/api/admin/students/${studentId}`);
+      const res = await fetch(`${getApiBase()}/api/admin/students/${studentId}`);
       if (!res.ok) throw new Error('Could not load student');
       const data = await res.json();
       const student = data.student || data;
@@ -108,7 +114,7 @@ function initDeleteStudentPage() {
     modalBtnYes.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Deleting...</span>';
 
     try {
-      const res = await fetch(`/api/admin/students/${studentId}`, {
+      const res = await fetch(`${getApiBase()}/api/admin/students/${studentId}`, {
         method: 'DELETE'
       });
 
