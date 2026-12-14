@@ -1,5 +1,6 @@
-document.addEventListener('DOMContentLoaded', async () => {
-  await loadAdminSidebar();
+document.addEventListener('DOMContentLoaded', () => {
+  // Load sidebar and seat dashboard concurrently so sidebar fetch never blocks the seat map
+  loadAdminSidebar();
   initSeatReservationDashboard();
 });
 
@@ -55,11 +56,19 @@ function initSeatReservationDashboard() {
   // Immediately generate all time slots with zero delay
   initImmediateTimeSlots();
 
+  // Render structural floor layouts immediately so Ground Floor never shows "No seat data loaded" while fetching
+  renderStructuralFloor('ground');
+  renderStructuralFloor('first');
+
+  const floorLoadedDirectly = { ground: false, first: false };
+  const floorRequestSeq = { ground: 0, first: 0 };
+
   // Real-time clock in topbar
   updateLiveDateTime();
   setInterval(updateLiveDateTime, 60000);
 
-  // Initial Load from API
+  // Initial Load from API: fetch Ground Floor directly in parallel with top overview metrics
+  fetchFloorMap('ground');
   loadDashboardData();
 
   // Floor Toggle Tabs
@@ -151,8 +160,8 @@ function initSeatReservationDashboard() {
     });
   }
 
-  // Initial history count pre-fetch
-  fetchPastBookingHistory();
+  // Defer background history badge pre-fetch briefly so visible Ground Floor map gets network priority
+  setTimeout(() => fetchPastBookingHistory(), 250);
 
   // Event Listeners for Floor Filters
   groundDate.addEventListener('change', () => fetchFloorMap('ground'));
@@ -164,8 +173,15 @@ function initSeatReservationDashboard() {
   refreshBtn.addEventListener('click', async () => {
     refreshBtn.disabled = true;
     refreshBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate fa-spin"></i> <span>Refreshing...</span>';
-    await loadDashboardData();
-    await fetchPastBookingHistory();
+    if (window.SmartLibLocalCache && typeof window.SmartLibLocalCache.invalidate === 'function') {
+      window.SmartLibLocalCache.invalidate('/admin/');
+    }
+    const activeFloor = tabFirst && tabFirst.classList.contains('active') ? 'first' : 'ground';
+    await Promise.all([
+      loadDashboardData(),
+      fetchFloorMap(activeFloor),
+      fetchPastBookingHistory()
+    ]);
     refreshBtn.disabled = false;
     refreshBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> <span>Refresh Seat Data</span>';
   });
@@ -239,16 +255,17 @@ function initSeatReservationDashboard() {
         populateMetrics(data.metrics);
       }
 
-      // Time Slot Options (sync if returned from backend)
+      // Time Slot Options (sync only for floors not already updated by fetchFloorMap)
       if (Array.isArray(data.timeSlots) && data.timeSlots.length > 0) {
-        populateSlots(data.timeSlots);
+        if (!floorLoadedDirectly.ground) populateSlots(data.timeSlots, 'ground');
+        if (!floorLoadedDirectly.first) populateSlots(data.timeSlots, 'first');
       }
 
-      // Live Floors
-      if (data.groundFloor) {
+      // Live Floors (skip if floor-specific fetch already rendered fresher slot data)
+      if (data.groundFloor && !floorLoadedDirectly.ground) {
         renderFloor('ground', data.groundFloor);
       }
-      if (data.firstFloor) {
+      if (data.firstFloor && !floorLoadedDirectly.first) {
         renderFloor('first', data.firstFloor);
       }
     } catch (err) {
@@ -310,10 +327,15 @@ function initSeatReservationDashboard() {
 
     if (!slot) return;
 
+    const reqId = ++floorRequestSeq[floorKey];
+
     try {
       const res = await fetch(`${API_BASE}/admin/floor-seats?floor=${floorKey}&date=${date}&slot=${slot}`);
       if (!res.ok) throw new Error(`Floor ${floorKey} data offline`);
       const data = await res.json();
+
+      if (reqId !== floorRequestSeq[floorKey]) return;
+      floorLoadedDirectly[floorKey] = true;
 
       // Dynamically update the slot options for this floor with date-specific booking counts
       if (Array.isArray(data.timeSlots) && data.timeSlots.length > 0) {
@@ -362,6 +384,18 @@ function initSeatReservationDashboard() {
       }
     } catch (_) {}
   }, 10000);
+
+  function renderStructuralFloor(floorKey) {
+    const isGround = floorKey === 'ground';
+    const container = document.getElementById(isGround ? 'ground-seat-grid' : 'first-seat-grid');
+    if (!container) return;
+    container.innerHTML = '';
+    if (isGround) {
+      renderAdminGroundFloor(container, {}, {});
+    } else {
+      renderAdminFirstFloor(container, {}, {});
+    }
+  }
 
   function renderFloor(floorKey, floorData) {
     const isGround = floorKey === 'ground';
