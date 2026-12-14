@@ -8,3 +8,4 @@ razorpay
 langchain
 langgraph
 langchain-core
+bcrypt==4.2.1
